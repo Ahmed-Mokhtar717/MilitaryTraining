@@ -1,0 +1,38 @@
+name: military_free_app
+description: تطبيق تدريبات عسكرية مجاني مستوحى من بيانات التطبيق المرفق.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/28day_military_challenge.json
+    - assets/data/CalistxDataiOS.json
+    - assets/home/
+    - assets/onboarding/
+    - assets/challenge/
+    - assets/challenge_player/
+    - assets/premium/
+    - assets/libarary/
+    - assets/setting/
+    - assets/splash/
+    - assets/video_player/
+    - assets/rest_day/
+    - assets/reviews/
+    - assets/exit/
+    - assets/feedback/
+    - assets/workout_pdf/
+    - assets/fonts/
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/outfit/OutfitRegular.ttf
+          weight: 400
+        - asset: assets/fonts/outfit/OutfitBold.ttf
+          weight: 700
