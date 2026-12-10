@@ -26,20 +26,38 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat << 'EOF' > ~/.gradle/init.d/mirror.gradle
-          beforeSettings { settings ->
-              settings.pluginManagement.repositories {
-                  maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
-              }
-          }
-          allprojects {
-              buildscript {
-                  repositories {
-                      maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+          def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2"
+
+          def redirectToMirror = { repos ->
+              repos.configureEach { repo ->
+                  if (repo instanceof MavenArtifactRepository) {
+                      def u = repo.url.toString()
+                      if (u.startsWith("https://repo.maven.apache.org/maven2") || u.startsWith("https://repo1.maven.org/maven2")) {
+                          repo.setUrl(mirrorUrl)
+                      }
                   }
               }
-              repositories {
-                  maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+          }
+
+          gradle.beforeSettings { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven {
+                          name = "GoogleMavenCentralMirror"
+                          url = mirrorUrl
+                      }
+                  }
               }
+          }
+
+          gradle.settingsEvaluated { settings ->
+              redirectToMirror(settings.pluginManagement.repositories)
+              redirectToMirror(settings.dependencyResolutionManagement.repositories)
+          }
+
+          gradle.allprojects { proj ->
+              redirectToMirror(proj.buildscript.repositories)
+              redirectToMirror(proj.repositories)
           }
           EOF
 
