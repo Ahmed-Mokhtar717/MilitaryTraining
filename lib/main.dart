@@ -64,8 +64,9 @@ class _RootPageState extends State<RootPage> {
     final extra = await rootBundle.loadString('assets/data/CalistxDataiOS.json');
     challenge = jsonDecode(raw);
     days = challenge['days'];
-    final videos =
-        (jsonDecode(extra)['videos'] as List).cast>();
+    final videos = (jsonDecode(extra)['videos'] as List)
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
     for (final e in videos) {
       exerciseData[(e['title'] as String)
           .replaceFirst(RegExp(r'^E\d+\s*-\s*'), '')
@@ -402,8 +403,10 @@ class DayScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ex = (day['exercises'] as List).cast>();
-    final groups = <String, List>>{};
+    final ex = (day['exercises'] as List)
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
+    final groups = <String, List<dynamic>>{};
     for (final e in ex) {
       groups.putIfAbsent(e['section'] ?? 'MAIN BLOCK', () => []).add(e);
     }
